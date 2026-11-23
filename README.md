@@ -42,11 +42,13 @@ All five were last reproduced from clean clones on 2026-11-23 with forge 1.8.5 a
 
 ## Work with me
 
-Fixed-scope invariant verification: **$250** for one small contract or hook, **$500** for 1–3 contracts
-(up to ~800 lines) or one upgrade diff, and a quote from **$1,500** for larger systems. We agree the
-invariant list first. You get a Foundry suite run against your real contracts, Halmos checks where they
-fit, a short report with a runnable test for anything that breaks plus remediation advice, one retest of
-your fixes, and the tests to keep in CI. Turnaround is 5–7 days.
+**Don't take my word for it. Clone this repository, run the tests, and check the results yourself.**
+
+I do fixed-scope invariant verification: **$250** for one small contract or hook, **$500** for 1–3
+contracts or one upgrade diff, and from **$1,500** for larger systems. Each includes an agreed invariant
+list, Foundry tests against your real contracts, Halmos where it fits, a report with remediation advice,
+one retest, and the tests to keep in CI. Full details, and what these methods can and can't establish:
+[OFFER.md](OFFER.md).
 
 Contact: quantumhat232@gmail.com
 
