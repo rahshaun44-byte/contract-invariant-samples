@@ -1,0 +1,56 @@
+# Contract invariant samples
+
+Two Solidity invariant checks I ran on public, heavily audited protocols. Each one reruns from a clean
+clone with a single command, so you can check my work instead of taking my word for it.
+
+| Sample | Target (pinned) | Foundry (real contracts, nothing mocked) | Halmos (bounded symbolic) | Result |
+|---|---|---|---|---|
+| [EigenLayer](eigenlayer/) | `Layr-Labs/eigenlayer-contracts` @ `29b57bf` | 4 tests, 256 runs each | 4 checks, real `Snapshots` + `Pausable` | No violation found |
+| [Uniswap v4](uniswap-v4/) | `uniswap/v4-core` @ `e50237c` | 7 tests incl. 1,000-run fuzz, real `PoolManager` | 5 checks; 3 don't reach Uniswap code (report §2a) | No violation found; 2 properties marked **not verified** |
+| [Sky / MakerDAO](sky-dss/) | `makerdao/dss` @ `fa4f663` + `dss-flash` @ `9d492aa` | 4 tests, 500 runs each, real `Vat`/`Dog`/`Clipper`/`DssFlash` | 4 model checks; none reach Sky code (report §2a) | No violation found; 1 property marked **not verified** |
+| [Morpho Blue](morpho-blue/) | `morpho-org/morpho-blue` @ `339a885` | 4 tests, 500 runs each | 4 checks; 2 don't reach `Morpho.sol` (report §2a) | No violation found; 1 property marked **not verified** |
+| [Base Nitro validator](base-nitro-validator/) | `base/nitro-validator` @ `0ea0d12` | 8 unit tests on certificate parsing | none | No violation found |
+
+Three reports carry their own corrections. A review found that some Halmos checks restated a formula
+inside the test instead of calling the contract, so the properties that rested only on those checks are
+marked "not verified". I'd rather show you that than a table that overstates what was checked.
+
+## Rerun it yourself
+
+Needs [Foundry](https://getfoundry.sh); [Halmos](https://github.com/a16z/halmos) is optional.
+
+```bash
+./eigenlayer/run.sh     # each script clones the pinned commit into a temp dir, adds the tests, runs them
+./uniswap-v4/run.sh
+./sky-dss/run.sh
+./morpho-blue/run.sh
+./base-nitro-validator/run.sh
+```
+
+All five were last reproduced from clean clones on 2026-11-23 with forge 1.8.5 and halmos 0.3.3.
+
+## What these are and aren't
+
+- They check specific invariants, listed in each report. They are not full audits.
+- Fuzzing finds counterexamples; it doesn't prove there are none. Halmos checks are bounded, and each
+  report states what they cover.
+- Everything ran locally. No transactions were sent to any network.
+
+## How I work
+
+[Security policy](SECURITY_POLICY.md) · [Responsible disclosure](RESPONSIBLE_DISCLOSURE.md) · [Engagement template](CLIENT_AUTHORIZATION.md)
+
+## Work with me
+
+Fixed-scope invariant verification: **$250** for one small contract or hook, **$500** for 1–3 contracts
+(up to ~800 lines) or one upgrade diff, and a quote from **$1,500** for larger systems. We agree the
+invariant list first. You get a Foundry suite run against your real contracts, Halmos checks where they
+fit, a short report with a runnable test for anything that breaks plus remediation advice, one retest of
+your fixes, and the tests to keep in CI. Turnaround is 5–7 days.
+
+Contact: quantumhat232@gmail.com
+
+## License
+
+The test files and scripts here are MIT. The protocols they test keep their own licenses and are
+fetched from their upstream repos, not copied here.
