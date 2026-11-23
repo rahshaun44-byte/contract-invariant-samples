@@ -1,0 +1,6 @@
+# Safe Halmos defaults for qfx-yoga (14 GiB RAM + zram0)
+# Prevents unbounded parallel solver workers from triggering host OOM.
+[global]
+solver-threads = 1
+solver-max-memory = 768
+solver-timeout-assertion = 15000

@@ -1,7 +1,8 @@
 # Contract invariant samples
 
-Two Solidity invariant checks I ran on public, heavily audited protocols. Each one reruns from a clean
-clone with a single command, so you can check my work instead of taking my word for it.
+Solidity invariant checks I ran on five public, heavily audited protocols, plus one on a contract of my
+own. Each one reruns from a clean clone with a single command, so you can check my work instead of
+taking my word for it.
 
 | Sample | Target (pinned) | Foundry (real contracts, nothing mocked) | Halmos (bounded symbolic) | Result |
 |---|---|---|---|---|
@@ -10,6 +11,7 @@ clone with a single command, so you can check my work instead of taking my word 
 | [Sky / MakerDAO](sky-dss/) | `makerdao/dss` @ `fa4f663` + `dss-flash` @ `9d492aa` | 4 tests, 500 runs each, real `Vat`/`Dog`/`Clipper`/`DssFlash` | 4 model checks; none reach Sky code (report §2a) | No violation found; 1 property marked **not verified** |
 | [Morpho Blue](morpho-blue/) | `morpho-org/morpho-blue` @ `339a885` | 4 tests, 500 runs each | 4 checks; 2 don't reach `Morpho.sol` (report §2a) | No violation found; 1 property marked **not verified** |
 | [Base Nitro validator](base-nitro-validator/) | `base/nitro-validator` @ `0ea0d12` | 8 unit tests on certificate parsing | none | No violation found |
+| [QuantumFlexUSDCSettler](quantumflex-settler/) (**my own contract**, not independent) | source included | 104 tests incl. invariant suite, 10,000 fuzz runs | 3 PASS (54 paths) + 1 documented TIMEOUT; plus an F* proof of the refund rounding rule | No violation found |
 
 Three reports carry their own corrections. A review found that some Halmos checks restated a formula
 inside the test instead of calling the contract, so the properties that rested only on those checks are
@@ -25,9 +27,10 @@ Needs [Foundry](https://getfoundry.sh); [Halmos](https://github.com/a16z/halmos)
 ./sky-dss/run.sh
 ./morpho-blue/run.sh
 ./base-nitro-validator/run.sh
+./quantumflex-settler/run.sh
 ```
 
-All five were last reproduced from clean clones on 2026-11-23 with forge 1.8.5 and halmos 0.3.3.
+All six were last reproduced from clean clones on 2026-11-23 with forge 1.8.5, halmos 0.3.3 and F* 2026.09.27.
 
 ## What these are and aren't
 
