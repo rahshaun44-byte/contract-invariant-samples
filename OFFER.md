@@ -10,9 +10,11 @@ take my word for the result: you get the tests, and you can rerun them yourself.
 
 | Package | Scope | Price |
 |---|---|---|
-| Starter | One small contract or hook | $250 |
-| Standard | 1–3 contracts, up to about 800 lines, or one upgrade diff | $500 |
-| Extended | Larger multi-contract systems | from $1,500 |
+| Starter | One small contract or hook (up to ~200 lines), up to 3 invariants, 3–5 days | $250 |
+| Professional | 1–3 contracts (up to ~800 lines) or one upgrade diff, up to 8 invariants, plus a CycloneDX 1.6 CBOM of the in-scope code, 5–7 days | $750 |
+| Advanced | Multi-contract system (up to ~2,000 lines), up to 15 invariants, CBOM, one bounded fix patch with a regression test, two retests, 7–10 days | $1,500 |
+
+Larger systems are quoted separately.
 
 ## Every engagement includes
 
@@ -27,7 +29,7 @@ take my word for the result: you get the tests, and you can rerun them yourself.
 
 ## Delivery
 
-- Typical turnaround: 5–7 days.
+- Turnaround: per package above, counted from the agreed invariant list.
 - Everything runs in isolated local environments: no transactions on any live network, and no access to
   production funds or private infrastructure.
 - Every finding states its assumptions and limits.
