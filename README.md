@@ -47,13 +47,16 @@ All six were last reproduced from clean clones on 2026-11-23 with forge 1.8.5, h
 
 **Don't take my word for it. Clone this repository, run the tests, and check the results yourself.**
 
-I do fixed-scope invariant verification: **$250** for one small contract or hook, **$500** for 1–3
-contracts or one upgrade diff, and from **$1,500** for larger systems. Each includes an agreed invariant
+I do fixed-scope invariant verification: **Starter $250** for one small contract or hook,
+**Professional $750** for 1–3 contracts or one upgrade diff, and **Advanced $1,500** for larger systems. Each includes an agreed invariant
 list, Foundry tests against your real contracts, Halmos where it fits, a report with remediation advice,
 one retest, and the tests to keep in CI. Full details, and what these methods can and can't establish:
 [OFFER.md](OFFER.md).
 
 Contact: quantumhat232@gmail.com
+
+My main project is [Deadstop](https://github.com/rahshaun44-byte/deadstop): it blocks AI agent tool calls
+your policy doesn't allow, before they run, and journals allowed calls first.
 
 ## License
 
